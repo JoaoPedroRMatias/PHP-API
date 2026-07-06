@@ -1,0 +1,39 @@
+services:
+  mysql:
+    container_name: mysql_smt
+    platform: linux/x86_64
+    image: mysql:8.0.35
+    environment:
+      MYSQL_ROOT_PASSWORD: ${PASSWORD}
+      MYSQL_DATABASE: ${DBNAME}
+      MYSQL_USER: ${USERNAME}
+      MYSQL_PASSWORD: ${PASSWORD}
+    volumes:
+      - ./data/db/mysql:/var/lib/mysql
+
+  app:
+    container_name: php_smt
+    image: php:8.3-fpm
+    build:
+      context: .
+      dockerfile: ./docker/Dockerfile
+    working_dir: /var/www/
+    volumes:
+      - ./:/var/www
+
+  nginx:
+    container_name: nginx_smt
+    image: nginx:1.27.0-alpine-slim
+    ports:
+      - "8080:80"
+    volumes:
+      - ./:/var/www
+      - ./docker/nginx:/etc/nginx/conf.d
+
+  redis:
+    container_name: redis_smt
+    image: redis:7.2-alpine
+    command: redis-server --requirepass ${REDIS_PASSWORD}
+
+volumes:
+  data:

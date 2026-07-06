@@ -1,0 +1,40 @@
+# PHP / Composer
+/vendor/
+composer.lock
+
+# Dados / uploads
+data/proxies/*
+data/db/*
+/public/user/upload
+
+# Logs
+/logs/*
+!/logs/README.md
+*.log
+
+# Ambiente
+.env
+.env.*
+!.env.example
+config.ini
+config.dev.ini
+sendgrid.env
+
+# Node / Next.js (front/<app>/)
+node_modules/
+.next/
+out/
+build/
+.turbo/
+*.tsbuildinfo
+next-env.d.ts
+.env*.local
+
+# IDE / editor
+.idea/
+/.vscode/*
+!/.vscode/extensions.json
+
+# OS
+.DS_Store
+Thumbs.db
