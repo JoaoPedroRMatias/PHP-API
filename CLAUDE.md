@@ -15,10 +15,10 @@ Everything backend-related runs inside Docker.
 
 ```bash
 cp .env.example .env          # fill in DB/Redis/JWT/webhook secrets first
-docker compose up -d          # starts mysql_smt, php_smt, nginx_smt, redis_smt (API on :8080)
-docker exec php_smt composer install
-docker exec php_smt composer db        # orm:schema-tool:update --force — syncs DB schema from entity attributes
-docker exec php_smt composer proxies   # orm:generate-proxies
+docker compose up -d          # starts mysql_system, php_system, nginx_system, redis_system (API on :8080)
+docker exec php_system composer install
+docker exec php_system composer db        # orm:schema-tool:update --force — syncs DB schema from entity attributes
+docker exec php_system composer proxies   # orm:generate-proxies
 ```
 
 There are no automated tests, linter, or static analysis configured in this repo — don't assume `composer test` or similar exists.
@@ -26,7 +26,7 @@ There are no automated tests, linter, or static analysis configured in this repo
 Inspecting cached VM status directly:
 
 ```bash
-docker exec -it redis_smt redis-cli -a <REDIS_PASSWORD>
+docker exec -it redis_system redis-cli -a <REDIS_PASSWORD>
 KEYS vm:*
 GET vm:nome-da-vm
 ```

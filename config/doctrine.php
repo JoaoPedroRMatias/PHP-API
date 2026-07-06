@@ -3,14 +3,32 @@
 use Doctrine\DBAL\DriverManager;
 use Doctrine\ORM\EntityManager;
 use Doctrine\ORM\ORMSetup;
+use Predis\Client as PredisClient;
+use Symfony\Component\Cache\Adapter\RedisAdapter;
 
 return [
 
-    \Doctrine\ORM\EntityManager::class => Di\factory(function ($host, $db, $user, $pass, $port) {
+    \Doctrine\ORM\EntityManager::class => Di\factory(function (
+        $host,
+        $db,
+        $user,
+        $pass,
+        $port,
+        $redisHost,
+        $redisPort,
+        $redisPassword
+    ) {
+
+        $cache = new RedisAdapter(new PredisClient([
+            'scheme' => 'tcp',
+            'host' => $redisHost,
+            'port' => (int) $redisPort,
+            'password' => $redisPassword !== '' ? $redisPassword : null,
+        ]), namespace: 'php_api_doctrine');
 
         $config = ORMSetup::createAttributeMetadataConfiguration(
             paths: [__DIR__ . '/../App/Entity'],
-            isDevMode: true,
+            cache: $cache,
         );
 
         $connection = DriverManager::getConnection([
@@ -31,5 +49,8 @@ return [
         ->parameter('user', DI\get('db.user'))
         ->parameter('pass', DI\get('db.pass'))
         ->parameter('port', DI\get('db.port'))
+        ->parameter('redisHost', DI\get('redis.host'))
+        ->parameter('redisPort', DI\get('redis.port'))
+        ->parameter('redisPassword', DI\get('redis.password'))
 
 ];
