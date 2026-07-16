@@ -3,15 +3,10 @@
 namespace Controller\Redis;
 
 use Controller\Controller;
-use DI\Attribute\Inject;
 use Exception;
-use Predis\Client as Redis;
 
 class RedisController extends Controller
 {
-    #[Inject]
-    public Redis $redis;
-
     public function getStatus($request, $response): mixed
     {
         try {

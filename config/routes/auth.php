@@ -10,8 +10,4 @@ $app->group('/api', function (RouteCollectorProxy $group)
         $group->post('', [\Controller\Auth\AuthController::class, 'login']);
     });
 
-    $group->group('/auth', function (RouteCollectorProxy $group)
-    {
-        $group->post('/push-token', [\Controller\Auth\AuthController::class, 'savePushToken']);
-    })->add(\App\Middleware\AuthMiddleware::class);
 });
